@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>WPK 德州扑克分析助手</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#101820;color:#fff;font-family:Arial,sans-serif;padding:20px}
+
+.container{max-width:520px;margin:auto}
+
+h1{text-align:center;color:#55dfa0;font-size:25px}
+
+.panel{background:#1d2b36;padding:18px;border-radius:14px;margin-top:18px}
+
+label{display:block;margin:14px 0 7px;color:#cbd5df}
+
+input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #52616d;background:#101820;color:white;font-size:16px}
+
+button{width:100%;padding:15px;margin-top:20px;background:#16a36a;color:white;border:0;border-radius:9px;font-size:17px;font-weight:bold}
+
+.result{font-size:18px;color:#55dfa0;margin-top:16px}
+
+small{color:#aab7c2;line-height:1.6}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>♠ WPK 德州扑克分析助手</h1>
+
+<p style="text-align:center;color:#aab7c2">个人牌局分析 · 练习与复盘工具</p>
+
+<div class="panel">
+
+<label>自己的底牌（例如：As,Kd）</label>
+
+<input id="hole" placeholder="例如：As,Kd">
+
+<label>公共牌（没有可以留空）</label>
+
+<input id="board" placeholder="例如：Ah,7d,2c">
+
+<label>参与人数（包括自己）</label>
+
+<select id="players">
+
+<option>2</option><option>3</option><option>4</option>
+
+<option>5</option><option>6</option><option>7</option>
+
+<option>8</option><option>9</option>
+
+</select>
+
+<button onclick="analyze()">检查输入</button>
+
+<div class="result" id="result">等待输入牌面</div>
+
+<small>牌面格式：As=黑桃A，Kd=方块K，Qh=红桃Q，Tc=梅花10。请只输入自己合法可见的牌和公共牌。</small>
+
+</div>
+
+</div>
+
+<script>
+
+function analyze(){
+
+const hole=document.getElementById('hole').value.trim();
+
+const board=document.getElementById('board').value.trim();
+
+const players=document.getElementById('players').value;
+
+const result=document.getElementById('result');
+
+const cards=(hole+','+board).split(',').map(x=>x.trim()).filter(Boolean);
+
+const valid=/^(A|K|Q|J|T|[2-9])[shdc]$/i;
+
+if(hole.split(',').filter(Boolean).length!==2){
+
+result.textContent='请输入两张底牌，例如 As,Kd';
+
+return;
+
+}
+
+if(cards.some(c=>!valid.test(c))){
+
+result.textContent='牌面格式不正确，请检查输入。';
+
+return;
+
+}
+
+if(new Set(cards.map(c=>c.toLowerCase())).size!==cards.length){
+
+result.textContent='发现重复的牌，请检查输入。';
+
+return;
+
+}
+
+if(cards.length>7 || (board && board.split(',').length>5)){
+
+result.textContent='公共牌最多只能输入5张。';
+
+return;
+
+}
+
+result.textContent='输入检查通过！当前参与人数：'+players+' 人。下一版本将加入真实胜率模拟。';
+
+}
+
+</script>
+
+</body>
+
+</html>
